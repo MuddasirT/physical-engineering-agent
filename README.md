@@ -1,35 +1,29 @@
 # Physical Engineering Agent
 
-An experimental agent harness for physical-engineering reasoning tasks.
+An experimental agent harness for Google's Physical-Engineering's Last Exam (PLE).
 
-**Status:** Initial scaffold. No competition score or benchmark result is claimed.
+## Status
 
-## Goals
-- Decompose engineering questions into auditable steps.
-- Use deterministic calculation tools where possible.
-- Track assumptions, units, intermediate values, and verification.
-- Evaluate reliability across task categories.
-- Produce reproducible run logs and a competition write-up.
+This repository is being adapted to the official PLE submission protocol. The `ple-agent-harness` branch contains the official WebSocket task bridge and a Pi-based agent runner adapted from the organizers' public submission template. It is **not yet a valid competition submission**: no dev-set artifacts or measured results are claimed.
 
-## Important
-Before implementing the final Kaggle adapter, verify the official competition rules,
-starter interface, allowed tools, runtime limits, and submission format. This scaffold
-is not yet a valid competition submission.
+## Development plan
 
-## Quick start
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e ".[dev]"
-uvicorn physical_engineering_agent.serve:app --reload
-```
+1. Validate the harness against the official PLE kit.
+2. Run the 29 public development tasks and retain the generated `artifacts/`.
+3. Analyze failures by discipline and task type; run controlled ablations and cross-model comparisons.
+4. Produce the architecture, score-vs-cost, and failure-analysis figures.
+5. Freeze a commit only after `kit check` and `kit artifacts` pass.
 
-## Layout
-- `src/physical_engineering_agent/`: agent and API code
-- `tests/`: unit tests
-- `configs/`: local configuration examples
-- `reports/`: generated evaluation outputs
-- `writeup/`: Kaggle write-up draft
+## Local requirements
 
-This is a research prototype, not a certified engineering design tool. Have a qualified
-engineer independently review any output before real-world use.
+- Python 3.12
+- Node.js / npm
+- Docker, `uv`, and the official `google-research/ple` repository for evaluation
+- Hugging Face access to the gated PLE development dataset
+- A supported model endpoint; local models are for development only
+
+See the official [PLE repository](https://github.com/google-research/ple), [submission guide](https://ple-bench.com/competition/guide), and [competition Writeups](https://www.kaggle.com/competitions/physical-engineerings-last-exam/writeups).
+
+## Attribution
+
+The protocol bridge and agent integration are adapted from the public [PLE submission template](https://github.com/physical-engineerings-last-exam/submission-template). See `LICENSE` and upstream notices.
